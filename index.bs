@@ -527,6 +527,10 @@ worker.port.onmessage = function (event) {
       <a href="https://html.spec.whatwg.org/multipage/browsing-the-web.html#navigate">navigation has started</a>. In {{Worker}} and
       {{ServiceWorker}} contents, this value represent the time when the
       <a href="https://html.spec.whatwg.org/multipage/webappapis.html#run-a-worker">worker is run</a>. [[SERVICE-WORKERS]]
+      In {{Worklet}} contexts, this value represents the
+      [=environment settings object/time origin=] of the {{Worklet}}'s
+      [=relevant settings object=], as defined when
+      <a href="https://html.spec.whatwg.org/multipage/worklets.html#set-up-a-worklet-environment-settings-object">setting up a worklet environment settings object</a>.
     </p>
   </li>
   <li>Return the [=duration from=] the [=estimated monotonic time of the
@@ -678,13 +682,14 @@ interface Performance : EventTarget {
   <code>timeOrigin</code> attribute
 </h3>
 <p data-tests="timeOrigin.html, window-worker-timeOrigin.window.html">
-  The <dfn attribute for="Performance" data-export oldids="idl-def-performance-timeorigin">timeOrigin</dfn> attribute MUST return the number of
+  The <dfn attribute for="Performance, WorkletPerformance" data-export oldids="idl-def-performance-timeorigin">timeOrigin</dfn> attribute MUST return the number of
   milliseconds in the [=duration=] returned by [=get time origin
   timestamp=] for the [=relevant global object=] of [=this=].
 </p>
 <p data-tests="test_cross_frame_start.html">
-  The time values returned when getting
-  {{Performance}}.{{Performance/timeOrigin}} MUST use the same
+  The time values returned when getting the
+  {{Performance/timeOrigin}} attribute on {{Performance}} or
+  {{WorkletPerformance}} objects MUST use the same
   [=monotonic clock=] that is shared by [=environment settings
   object/time origins=], and whose reference point is the [[ECMA-262]]
   <a data-link-type="dfn" href="https://tc39.es/ecma262/#sec-time-values-and-time-range">time</a>
@@ -706,6 +711,7 @@ interface Performance : EventTarget {
 [Exposed=AudioWorklet]
 interface WorkletPerformance {
     DOMHighResTimeStamp now();
+    readonly attribute DOMHighResTimeStamp timeOrigin;
 };
 </pre>
 
