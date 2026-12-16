@@ -186,12 +186,10 @@ var duration = Date.now() - mark_start;
 // Shared worker script
 onconnect = function(e) {
   var port = e.ports[0];
-  port.onmessage = function(e) {
-    // Time execution in worker
-    var task_start = performance.now();
-    result = runSomeWorkerTask();
-    var task_end = performance.now();
-  }
+  // Time execution in worker
+  var task_start = performance.now();
+  var result = runSomeWorkerTask();
+  var task_end = performance.now();
 
   // Send results and epoch-relative timestamps to another context
   port.postMessage({
